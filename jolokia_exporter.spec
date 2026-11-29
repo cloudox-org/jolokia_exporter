@@ -4,8 +4,8 @@
 
 Name: jolokia_exporter
 Version: 1.3.1
-Release: 2%{?dist}
-Summary: Prometheus exporter for jolokia metrics
+Release: 3%{?dist}
+Summary: Prometheus exporter for Jolokia metrics
 License: MIT
 URL:     https://github.com/jaxxstorm/jolokia_exporter
 
@@ -17,7 +17,7 @@ Source2: %{name}.default
 Requires(pre): shadow-utils
 
 %description
-Export jolokia metrics to Prometheus.
+Export Jolokia metrics to Prometheus.
 
 %prep
 %setup -q -D -c %{name}_%{version}
@@ -54,5 +54,8 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
-* Fri Apr 10 2026 Ivan Garcia <igarcia@cloudox.org> - 1.3.1
-- Initial packaging for the 1.13.1 branch
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.3.1-3
+- Publish RPMs as GitHub release assets instead of copying them over SSH
+- Fix spec typos and normalize summary/changelog
+* Fri Apr 10 2026 Ivan Garcia <igarcia@cloudox.org> - 1.3.1-2
+- Initial packaging for the 1.3.1 branch
